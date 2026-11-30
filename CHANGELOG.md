@@ -9,8 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - `.github/dependabot.yml`: weekly Dependabot version updates for GitHub Actions (one grouped PR)
-  with a 7-day cooldown; the `qte77/.github` `lint-md-links.yml` pin is excluded from the cooldown
-  because it tracks `main`
+  with a 7-day cooldown; the `qte77/.github` `lint-md-links.yml` pin is listed in `cooldown.exclude`
+  (pilot; effect on reusable-workflow pins unverified)
 - Claude Code `.claude/settings.json` with `env` only: `BASH_MAX_OUTPUT_LENGTH`
   `15000` and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` `50`
   ([docs](https://code.claude.com/docs/en/env-vars))

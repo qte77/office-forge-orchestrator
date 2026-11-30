@@ -18,7 +18,7 @@ cd ~/office/client-acme/ && claude --add-dir /path/to/office-forge-orchestrator
 
 ## Folder Structure
 
-```
+```text
 client-engagement/
 ├── README.md              # This file
 ├── AGENTS.md              # Agent instructions for this engagement
@@ -41,7 +41,7 @@ See `.mcp.json` for pre-configured servers:
 
 Once CC is open in this project, use `/loop` for automatic recurring tasks:
 
-```
+```text
 /loop 30m check invoices/ for new files and log payment status
 /loop 1h summarize new correspondence and flag action items
 /loop 4h generate client status report from reports/ folder

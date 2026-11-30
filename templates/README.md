@@ -26,7 +26,7 @@ Then add the new project path to `config/projects.conf`.
 
 Includes pre-configured `/loop` patterns for recurring client tasks:
 
-```
+```text
 /loop 30m check invoices/ for new files and update payment log
 /loop 1h scan correspondence/ for unresolved action items
 /loop 4h draft weekly status report for client

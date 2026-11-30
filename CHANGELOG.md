@@ -16,3 +16,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   ([docs](https://code.claude.com/docs/en/env-vars))
 - `docs/codespaces.md`: devcontainer lifecycle, rebuild, management and ports
   sections ([#25](https://github.com/qte77/office-forge-orchestrator/issues/25))
+
+### Fixed
+
+- Markdown: the 10 code fences without a language (skill I/O layouts, the client-engagement tree and
+  `/loop` examples) are tagged `text`, so markdownlint MD040 passes under the recursive
+  `lint-md-links` lint.

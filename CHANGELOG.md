@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `make setup`: the entry point the polyforge host runs on every attach. It runs `generate_tasks`
+  only; opening the workspace (`start_workspace`) stays manual (`make setup_all`)
 - `.github/dependabot.yml`: weekly Dependabot version updates for GitHub Actions (one grouped PR)
   with a 7-day cooldown. The `qte77/.github` `lint-md-links.yml` pin is listed in `cooldown.exclude`
   so a new qte77/.github Release does not hold that bump back
@@ -16,6 +18,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   ([docs](https://code.claude.com/docs/en/env-vars))
 - `docs/codespaces.md`: devcontainer lifecycle, rebuild, management and ports
   sections ([#25](https://github.com/qte77/office-forge-orchestrator/issues/25))
+
+### Changed
+
+- `docs/codespaces.md` now describes running inside the polyforge-orchestrator host Codespace and
+  links to polyforge's `docs/codespaces.md` for lifecycle, rebuild, management, ports and token
+  precedence, instead of repeating them for a devcontainer this repo no longer has
+
+### Removed
+
+- `.devcontainer/`: setup now runs from the polyforge-orchestrator host devcontainer through
+  `make setup`. A Codespace opened on this repo alone uses GitHub's default image and runs no
+  setup; run `make setup` (or `make setup_all`) by hand there
 
 ### Fixed
 

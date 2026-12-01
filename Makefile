@@ -1,11 +1,13 @@
 .SILENT:
 .ONESHELL:
-.PHONY: help setup_all setup_gh_auth generate_tasks start_workspace
+.PHONY: help setup setup_all setup_gh_auth generate_tasks start_workspace
 .DEFAULT_GOAL := help
 
 
 # MARK: SETUP
 
+
+setup: generate_tasks  ## Entry point for the polyforge host (runs on every attach): generate the workspace file
 
 setup_all: generate_tasks start_workspace  ## Run full setup (generate tasks, open workspace)
 

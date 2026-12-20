@@ -51,6 +51,26 @@ Pre-configured MCP server definitions for business APIs. Copy relevant configs t
 
 Each `.json` file contains `mcpServers` entries compatible with Claude Code's `.mcp.json` format. Merge the servers you need into your project's `.mcp.json` or user-level CC config.
 
+## Permission rules
+
+`templates/client-engagement/.claude/settings.json` holds `deny` and `ask` rules for these servers
+(`mcp__<server>__<tool>`; the server name is the key in the JSON file). Tool names below come from
+each server's own docs or package page. Where they could not be confirmed, the rule is a
+whole-server rule (`mcp__<server>__*`) under `ask`, so reads prompt too.
+
+| Server | Rule | Basis |
+|--------|------|-------|
+| `stripe` | `send_money`, `transfer_money`, `convert_currency` denied; `stripe_api_write` and three other writes ask | Tool names from Stripe's MCP docs |
+| `xero` | `delete-payroll-timesheet` denied; `create-*`, `update-*` and three payroll timesheet tools ask | Tool names from the server's README |
+| `quickbooks` | `delete_entity` denied; `create_*`, `edit_*`, `receive_payment` ask | Tool names from the README of the `quickbooks-mcp` package named in `accounting.json` |
+| `google-workspace` | `send_gmail_message`, `manage_drive_access`, `set_drive_file_permissions` denied; whole server asks | Names from the project's docs site, which does not list Docs, Sheets, Slides or Forms tools, so the whole-server rule stays |
+| `freshbooks`, `hubspot`, `salesforce` | Whole server asks | Tool names not confirmed |
+| `crm`, `accounting` (template names) | Whole server asks | Tool names not confirmed |
+
+Tool lists change between server versions. Check the rules against a running server's tool list
+after an upgrade. Servers that only edit local documents (`office-word`, `excel`, `doccreator`)
+have no rules.
+
 ## Sources
 
 - [CC-business-api-integrations.md](https://github.com/qte77/ai-agents-research/blob/main/docs/cc-native/plugins-ecosystem/CC-business-api-integrations.md) — Full landscape with auth details

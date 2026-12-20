@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- `templates/client-engagement/.claude/settings.json`: `permissions` `deny` and `ask` rules for MCP
+  tools that send, create, update or delete, for both the template server names and the names in
+  `mcp/*.json`; `scripts/run.sh` and `scripts/sessions.sh` pass it with `--settings`, because
+  `--add-dir` does not load permission rules
+  ([#40](https://github.com/qte77/office-forge-orchestrator/issues/40))
 - `make setup`: the entry point the polyforge host runs on every attach. It runs `generate_tasks`
   only; opening the workspace (`start_workspace`) stays manual (`make setup_all`)
 - `.github/dependabot.yml`: monthly Dependabot version updates for GitHub Actions (one grouped PR)

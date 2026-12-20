@@ -30,8 +30,11 @@ fi
 # Headless runs start in Manual mode, where every call needing approval is
 # denied, so set the mode explicitly. JSON output on stdout carries .result,
 # .is_error and .total_cost_usd for the caller; status messages go to stderr.
-# --add-dir loads the office-forge skills; its files stay read-only.
+# --add-dir loads the office-forge skills; its files stay read-only. Claude Code
+# does not read permission rules from an --add-dir folder, so --settings passes
+# the MCP guard rules, which covers client projects scaffolded without the template.
 ORCH_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+GUARD_SETTINGS="${ORCH_ROOT}/templates/client-engagement/.claude/settings.json"
 PERMISSION_MODE="${OFFICE_FORGE_PERMISSION_MODE:-acceptEdits}"
 MAX_BUDGET_USD="${OFFICE_FORGE_MAX_BUDGET_USD:-5}"
 
@@ -39,6 +42,7 @@ echo "Running task in $(basename "$PROJECT_PATH"): $TASK" >&2
 cd "$PROJECT_PATH"
 claude -p "$TASK" \
   --add-dir "$ORCH_ROOT" \
+  --settings "$GUARD_SETTINGS" \
   --disallowedTools "Edit(/${ORCH_ROOT}/**)" \
   --permission-mode "$PERMISSION_MODE" \
   --permission-prompts none \

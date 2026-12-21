@@ -55,15 +55,15 @@ Each `.json` file contains `mcpServers` entries compatible with Claude Code's `.
 
 `templates/client-engagement/.claude/settings.json` holds `deny` and `ask` rules for these servers
 (`mcp__<server>__<tool>`; the server name is the key in the JSON file). Tool names below come from
-each server's own docs or package page. Where they could not be confirmed, the rule is a
+each server's own docs, package page or source. Where they could not be confirmed, the rule is a
 whole-server rule (`mcp__<server>__*`) under `ask`, so reads prompt too.
 
 | Server | Rule | Basis |
 |--------|------|-------|
 | `stripe` | `send_money`, `transfer_money`, `convert_currency` denied; `stripe_api_write` and three other writes ask | Tool names from Stripe's MCP docs |
-| `xero` | `delete-payroll-timesheet` denied; `create-*`, `update-*` and three payroll timesheet tools ask | Tool names from the server's README |
+| `xero` | `delete-*` denied; `create-*`, `update-*`, `add-*`, `approve-*`, `revert-*` ask | Prefix globs, so they hold for both `delete-timesheet` (registered by `@xeroapi/xero-mcp-server` 0.0.18 source) and the `*-payroll-*` names in its README |
 | `quickbooks` | `delete_entity` denied; `create_*`, `edit_*`, `receive_payment` ask | Tool names from the README of the `quickbooks-mcp` package named in `accounting.json` |
-| `google-workspace` | `send_gmail_message`, `manage_drive_access`, `set_drive_file_permissions` denied; whole server asks | Names from the project's docs site, which does not list Docs, Sheets, Slides or Forms tools, so the whole-server rule stays |
+| `google-workspace` | Tools whose names contain `send`, `reply` or `forward` denied (globs); whole server asks | The `google-workspace-mcp` package run by `productivity.json` documents `gmail_send_email`, `gmail_send_draft` and `gmail_reply_to_email`; the list comes from its PyPI page, not confirmed at source, hence globs. Drive sharing is not denied: it stays under the whole-server ask |
 | `freshbooks`, `hubspot`, `salesforce` | Whole server asks | Tool names not confirmed |
 | `crm`, `accounting` (template names) | Whole server asks | Tool names not confirmed |
 

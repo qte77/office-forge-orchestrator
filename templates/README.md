@@ -39,20 +39,35 @@ Includes pre-configured `/loop` patterns for recurring client tasks:
 ### Permission rules for MCP tools
 
 `client-engagement/.claude/settings.json` guards MCP tools that send, create, update or delete.
-Read tools stay allowed, except on servers covered by a whole-server rule (see the table in
-[mcp/README.md](../mcp/README.md#permission-rules)).
+The file allows nothing: it only adds `deny` and `ask` rules, and tools no rule matches follow the
+session's permission mode. Servers covered by a whole-server rule prompt on reads too (see the table
+in [mcp/README.md](../mcp/README.md#permission-rules)).
 
-- `deny`: money-moving, irreversible or outward-sharing tools (Stripe Treasury transfers, deleting
-  records, sending Gmail, changing Drive sharing). Rules are checked in the order deny, ask, allow.
-- `ask`: writes a person may legitimately do through the agent (create or edit invoices, journal
-  entries, CRM and calendar records). In a headless run nobody can answer, so an `ask` call is
-  denied.
+- `deny`: the Stripe `send_money`, `transfer_money` and `convert_currency` tools, record deletion
+  (QuickBooks `delete_entity`, Xero `delete-*`) and sending mail through `google-workspace` (tool
+  names containing `send`, `reply` or `forward`). Rules are checked in the order deny, ask, allow.
+- `ask`: all other writes, including money-related ones: refunds and payments through
+  `stripe_api_write`, QuickBooks `create_transfer` and `create_bill_payment`, Xero `create-payment`,
+  and Drive sharing on `google-workspace` (covered only by its whole-server ask). An `ask` call
+  prompts in an interactive session and is denied in a headless run
+  (`--permission-prompts none`), because nobody can answer.
 - Server names: the template's `.mcp.json` names (`crm`, `accounting`, `documents`) and the names in
   `mcp/*.json` (`stripe`, `xero`, `quickbooks`, `freshbooks`, `hubspot`, `salesforce`,
   `google-workspace`) are both covered. Rules for the template names are whole-server rules. Rename
   a server and its rules stop matching, so change both together.
 - Document servers (`documents`, `office-word`, `excel`, `doccreator`) only edit local files and
   are not guarded.
+
+Limits: these rules are a guard rail, not a security boundary.
+
+- Only the servers named above are covered. Tools on other servers, and Bash calls to the same APIs,
+  are not matched.
+- A `PermissionRequest` hook or similar automation can approve an `ask` call.
+- In `bypassPermissions` mode, tools that no rule matches run without asking, Bash included. In
+  `auto` mode a classifier decides in place of a prompt. `deny` rules still block in every mode, and
+  `ask` rules still deny in headless runs.
+- Tool names change between server versions; check the rules against a running server's tool list
+  after an upgrade.
 
 `scripts/run.sh` and `scripts/sessions.sh` pass this file with `--settings`, because Claude Code
 does not read permission rules from an `--add-dir` folder. A client project made without the

@@ -38,6 +38,11 @@ GUARD_SETTINGS="${ORCH_ROOT}/templates/client-engagement/.claude/settings.json"
 PERMISSION_MODE="${OFFICE_FORGE_PERMISSION_MODE:-acceptEdits}"
 MAX_BUDGET_USD="${OFFICE_FORGE_MAX_BUDGET_USD:-5}"
 
+if [ ! -f "$GUARD_SETTINGS" ]; then
+  echo "Error: guard settings file missing: $GUARD_SETTINGS" >&2
+  exit 1
+fi
+
 echo "Running task in $(basename "$PROJECT_PATH"): $TASK" >&2
 cd "$PROJECT_PATH"
 claude -p "$TASK" \

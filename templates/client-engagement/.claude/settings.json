@@ -5,10 +5,10 @@
       "mcp__stripe__transfer_money",
       "mcp__stripe__convert_currency",
       "mcp__quickbooks__delete_entity",
-      "mcp__xero__delete-payroll-timesheet",
-      "mcp__google-workspace__send_gmail_message",
-      "mcp__google-workspace__manage_drive_access",
-      "mcp__google-workspace__set_drive_file_permissions"
+      "mcp__xero__delete-*",
+      "mcp__google-workspace__*send*",
+      "mcp__google-workspace__*reply*",
+      "mcp__google-workspace__*forward*"
     ],
     "ask": [
       "mcp__stripe__stripe_api_write",
@@ -17,9 +17,9 @@
       "mcp__stripe__send_stripe_feedback",
       "mcp__xero__create-*",
       "mcp__xero__update-*",
-      "mcp__xero__add-payroll-timesheet-line",
-      "mcp__xero__approve-payroll-timesheet",
-      "mcp__xero__revert-payroll-timesheet",
+      "mcp__xero__add-*",
+      "mcp__xero__approve-*",
+      "mcp__xero__revert-*",
       "mcp__quickbooks__create_*",
       "mcp__quickbooks__edit_*",
       "mcp__quickbooks__receive_payment",

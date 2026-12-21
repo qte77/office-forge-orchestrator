@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "deny": [
+      "mcp__stripe__send_money",
+      "mcp__stripe__transfer_money",
+      "mcp__stripe__convert_currency",
+      "mcp__quickbooks__delete_entity",
+      "mcp__xero__delete-*",
+      "mcp__google-workspace__*send*",
+      "mcp__google-workspace__*reply*",
+      "mcp__google-workspace__*forward*"
+    ],
+    "ask": [
+      "mcp__stripe__stripe_api_write",
+      "mcp__stripe__setup_recipient",
+      "mcp__stripe__atlas_company_formation",
+      "mcp__stripe__send_stripe_feedback",
+      "mcp__xero__create-*",
+      "mcp__xero__update-*",
+      "mcp__xero__add-*",
+      "mcp__xero__approve-*",
+      "mcp__xero__revert-*",
+      "mcp__quickbooks__create_*",
+      "mcp__quickbooks__edit_*",
+      "mcp__quickbooks__receive_payment",
+      "mcp__freshbooks__*",
+      "mcp__hubspot__*",
+      "mcp__salesforce__*",
+      "mcp__google-workspace__*",
+      "mcp__crm__*",
+      "mcp__accounting__*"
+    ]
+  }
+}

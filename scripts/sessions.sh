@@ -6,8 +6,15 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/load-projects.sh"
 
 SESSION_NAME="office-forge-orchestrator"
-# --add-dir makes the office-forge .claude/skills/ available in each project
+# --add-dir makes the office-forge .claude/skills/ available in each project;
+# --settings passes the MCP guard rules, which --add-dir does not load
 ORCH_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+GUARD_SETTINGS="${ORCH_ROOT}/templates/client-engagement/.claude/settings.json"
+
+if [ ! -f "$GUARD_SETTINGS" ]; then
+  echo "Error: guard settings file missing: $GUARD_SETTINGS" >&2
+  exit 1
+fi
 
 if ! command -v tmux &>/dev/null; then
   echo "Error: tmux required for parallel sessions" >&2
@@ -31,12 +38,14 @@ for i in "${!PROJECTS[@]}"; do
     continue
   fi
 
+  printf -v cmd 'cd %q && claude --add-dir %q --settings %q' "$path" "$ORCH_ROOT" "$GUARD_SETTINGS"
+
   if [ "$window_idx" -eq 0 ]; then
     tmux rename-window -t "$SESSION_NAME:0" "$name"
-    tmux send-keys -t "$SESSION_NAME:0" "cd '$path' && claude --add-dir '$ORCH_ROOT'" Enter
+    tmux send-keys -t "$SESSION_NAME:0" "$cmd" Enter
   else
     tmux new-window -t "$SESSION_NAME" -n "$name"
-    tmux send-keys -t "$SESSION_NAME:$window_idx" "cd '$path' && claude --add-dir '$ORCH_ROOT'" Enter
+    tmux send-keys -t "$SESSION_NAME:$window_idx" "$cmd" Enter
   fi
 
   ((window_idx++))

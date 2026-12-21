@@ -23,6 +23,7 @@ client-engagement/
 ├── README.md              # This file
 ├── AGENTS.md              # Agent instructions for this engagement
 ├── .mcp.json              # Pre-configured MCP servers
+├── .claude/settings.json  # Deny/ask rules for MCP tools that send or change data
 ├── contracts/             # Signed agreements, SOWs, NDAs
 ├── invoices/              # Issued invoices and payment records
 ├── correspondence/        # Emails, meeting notes, client comms

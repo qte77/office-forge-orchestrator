@@ -7,9 +7,6 @@ Scaffold new office projects with pre-configured structure, skills, and MCP serv
 ```bash
 # Create a new client engagement project
 cp -r templates/client-engagement/ ~/office/client-acme/
-
-# Create a quarterly close project
-cp -r templates/quarterly-close/ ~/office/q1-2026-close/
 ```
 
 `cp -r templates/<name>/ <new-path>` also copies hidden files, so `.mcp.json` and `.claude/` come
@@ -23,8 +20,13 @@ Then add the new project path to `config/projects.conf`.
 | Template | Contents | Use Case |
 |----------|----------|----------|
 | `client-engagement/` | Contracts, invoices, correspondence, reports + CRM/accounting/documents MCP + AGENTS.md | New client projects |
-| `quarterly-close/` | Financial folders + accounting MCP + report skill | Recurring financial close |
-| `hiring-pipeline/` | Candidates, offers, onboarding folders + HR skill | Open positions |
+
+Planned, not in the repo yet:
+
+| Template | Planned contents | Use Case | Issue |
+|----------|------------------|----------|-------|
+| `quarterly-close/` | Financial folders + accounting MCP + report skill | Recurring financial close | [#7](https://github.com/qte77/office-forge-orchestrator/issues/7) |
+| `hiring-pipeline/` | Candidates, offers, onboarding folders + HR skill | Open positions | [#8](https://github.com/qte77/office-forge-orchestrator/issues/8) |
 
 ## client-engagement
 

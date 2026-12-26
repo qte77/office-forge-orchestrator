@@ -38,6 +38,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- `templates/README.md` listed `quarterly-close/` and `hiring-pipeline/` as available and showed a
+  `cp` of `quarterly-close/`, but neither folder exists. They now sit in a separate planned table that
+  links #7 and #8, and the `cp` example is gone.
 - Markdown: the 10 code fences without a language (skill I/O layouts, the client-engagement tree and
   `/loop` examples) are tagged `text`, so markdownlint MD040 passes under the recursive
   `lint-md-links` lint.

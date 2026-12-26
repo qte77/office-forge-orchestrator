@@ -1,5 +1,6 @@
 .SILENT:
 .ONESHELL:
+.SHELLFLAGS := -ec
 .PHONY: help setup setup_all setup_gh_auth generate_tasks start_workspace
 .DEFAULT_GOAL := help
 
@@ -12,7 +13,7 @@ setup: generate_tasks  ## Entry point for the polyforge host (runs on every atta
 setup_all: generate_tasks start_workspace  ## Run full setup (generate tasks, open workspace)
 
 setup_gh_auth:  ## Configure gh as git credential helper + durable GPG signing config
-	if command -v gh > /dev/null 2>&1; then gh auth setup-git; \
+	if command -v gh > /dev/null 2>&1; then gh auth setup-git || echo "gh not authenticated. skipping auth."; \
 	else echo "gh cli not installed. skipping auth."; fi
 	git config --global commit.gpgsign true
 	git config --global gpg.format openpgp

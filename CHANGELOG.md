@@ -38,6 +38,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- `Makefile`: recipes run with `.SHELLFLAGS := -ec`. Under `.ONESHELL` make checked only a recipe's last
+  command, so an earlier failure went unnoticed; now the first failing command stops the recipe
+  (qte77/qte77#262). `setup_gh_auth` keeps going when gh is installed but not logged in (`gh auth
+  setup-git` exits 1 then): it prints a skip notice and still writes the two signing settings, as before
 - `templates/README.md` listed `quarterly-close/` and `hiring-pipeline/` as available and showed a
   `cp` of `quarterly-close/`, but neither folder exists. They now sit in a separate planned table that
   links #7 and #8, and the `cp` example is gone.

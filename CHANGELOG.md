@@ -19,16 +19,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   with a 7-day cooldown. The `qte77/.github` `lint-md-links.yml` pin is listed in `cooldown.exclude`
   so a new qte77/.github Release does not hold that bump back
 - Claude Code `.claude/settings.json` with `env` only: `BASH_MAX_OUTPUT_LENGTH`
-  `15000` and `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` `50`
+  `15000`
   ([docs](https://code.claude.com/docs/en/env-vars))
 - `docs/codespaces.md`: devcontainer lifecycle, rebuild, management and ports
   sections ([#25](https://github.com/qte77/office-forge-orchestrator/issues/25))
 
 ### Changed
 
-- `.claude/settings.json` no longer sets `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`:
-  with the user-level `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000` it made
-  compaction fire at about 100K tokens
 - `docs/codespaces.md` now describes running inside the polyforge-orchestrator host Codespace and
   links to polyforge's `docs/codespaces.md` for lifecycle, rebuild, management, ports and token
   precedence, instead of repeating them for a devcontainer this repo no longer has

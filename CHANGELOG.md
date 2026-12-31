@@ -26,6 +26,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `.claude/settings.json` no longer sets `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`:
+  with the user-level `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000` it made
+  compaction fire at about 100K tokens
 - `docs/codespaces.md` now describes running inside the polyforge-orchestrator host Codespace and
   links to polyforge's `docs/codespaces.md` for lifecycle, rebuild, management, ports and token
   precedence, instead of repeating them for a devcontainer this repo no longer has
